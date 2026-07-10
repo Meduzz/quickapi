@@ -25,7 +25,7 @@ func NewStorer(db *gorm.DB, entity model.Entity) Storer {
 
 func (s *normalStorage) Create(entity any) (any, error) {
 	err := s.db.
-		Table(s.entity.Name()).
+		Table(s.entity.Table()).
 		Create(entity).Error
 
 	if err != nil {
@@ -40,7 +40,7 @@ func (s *normalStorage) Read(id string, preload map[string]string) (any, error) 
 
 	query := s.preloadQuery(s.db, preload)
 	err := query.
-		Table(s.entity.Name()).
+		Table(s.entity.Table()).
 		First(entity, id).Error
 
 	if err != nil {
@@ -58,7 +58,7 @@ func (s *normalStorage) Update(id string, entity any, hooks []model.Hook) (any, 
 	query := s.db.Session(&gorm.Session{FullSaveAssociations: true})
 	query = query.
 		Model(entity).
-		Table(s.entity.Name()).
+		Table(s.entity.Table()).
 		Where("id = ?", id).
 		Clauses(clause.Returning{})
 
@@ -87,7 +87,7 @@ func (s *normalStorage) Update(id string, entity any, hooks []model.Hook) (any, 
 func (s *normalStorage) Delete(id string, hooks []model.Hook) error {
 	entity := s.entity.Create()
 	query := s.db.
-		Table(s.entity.Name()).
+		Table(s.entity.Table()).
 		Select(clause.Associations)
 
 	slice.ForEach(hooks, func(hook model.Hook) {
@@ -116,7 +116,7 @@ func (s *normalStorage) Search(skip, take int, where map[string]string, sort map
 	data := s.entity.CreateArray()
 
 	query := s.db.
-		Table(s.entity.Name()).
+		Table(s.entity.Table()).
 		Offset(skip).
 		Limit(take)
 
@@ -152,7 +152,7 @@ func (s *normalStorage) Search(skip, take int, where map[string]string, sort map
 func (s *normalStorage) Patch(id string, data map[string]any, preload map[string]string, hooks []model.Hook) (any, error) {
 	entity := s.entity.Create()
 	query := s.db.
-		Table(s.entity.Name()).
+		Table(s.entity.Table()).
 		Model(entity).
 		Where("id = ?", id).
 		Clauses(clause.Returning{})

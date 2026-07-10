@@ -35,7 +35,7 @@ var (
 	random                      = rand.New(rand.NewSource(int64(rand.Int31())))
 )
 
-func (Person) Name() string {
+func (Person) Table() string {
 	return "persons"
 }
 
@@ -89,7 +89,7 @@ func (p *Person) BeforeSave(tx *gorm.DB) error {
 	return nil
 }
 
-func (Pet) Name() string {
+func (Pet) Table() string {
 	return "pets"
 }
 

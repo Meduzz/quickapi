@@ -10,8 +10,8 @@ type (
 
 	// Entity is the base of the api
 	Entity interface {
-		// Name will be used as a prefix in the path for the api
-		Name() string
+		// Table will be used as a prefix in the path for the api
+		Table() string
 		// Crate creates a new *T (as any)
 		Create() any
 		// CreateArray created an array of *T so []*T (as any)

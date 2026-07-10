@@ -61,7 +61,7 @@ The sort api is very similar to the Where api. Ie: `GET /entity/?sort[field]=asc
 
 ## Known issues
 
- * one-to-many *
+ * one-to-many
  Collections defined as one-to-many are created and updated from the owner collection, but not removed (on certain gorm drivers and setups, ie read up in gorm how to setup your relations correctly). The work around for the moment is to also add an api for the child collection. (which also is the only way to get the child collection migrated (setup in db))
 
  ## TODO
@@ -70,5 +70,6 @@ The sort api is very similar to the Where api. Ie: `GET /entity/?sort[field]=asc
 > not very important, would also require rpc to have a full api.
 * api + interfaces for authorization
 > prolly part of a larger infrastructure change, like activating engine features.
+> could also go into the config as a predicate?
 * batch apis. So a way to create/update/delete many. And a way to fetch many by their ids.
 > prolly also part of a larger infrastructure change.

@@ -8,7 +8,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func ExtractID(param string) func(*gin.Context) string {
+func ExtractPathParam(param string) func(*gin.Context) string {
 	return func(ctx *gin.Context) string {
 		return ctx.Param(param)
 	}

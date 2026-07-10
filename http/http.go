@@ -44,7 +44,7 @@ func For(db *gorm.DB, e *gin.RouterGroup, config *Config, entities ...model.Enti
 
 	listOfNames := slice.Map(entities, func(entity model.Entity) string {
 		r := newRouter(db, config, entity)
-		api := e.Group(fmt.Sprintf("/%s", entity.Name()))
+		api := e.Group(fmt.Sprintf("/%s", entity.Table()))
 
 		// setup REST endpoints
 		api.POST("/", r.Create)                          // create
@@ -55,7 +55,7 @@ func For(db *gorm.DB, e *gin.RouterGroup, config *Config, entities ...model.Enti
 		api.PATCH("/:id", r.Patch)                       // patch
 		api.GET("/_meta", serveMeta(entityMeta(entity))) // TODO make this opt-in too?
 
-		return entity.Name()
+		return entity.Table()
 	})
 
 	discovery.Entities = listOfNames

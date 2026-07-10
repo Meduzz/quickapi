@@ -43,7 +43,7 @@ func GinStarter(db *gorm.DB, entities ...model.Entity) *cobra.Command {
 
 func Migrate(db *gorm.DB, entities ...model.Entity) error {
 	errorz := slice.Map(entities, func(e model.Entity) error {
-		return db.Table(e.Name()).AutoMigrate(e.Create())
+		return db.Table(e.Table()).AutoMigrate(e.Create())
 	})
 
 	return slice.Fold(errorz, nil, func(err, agg error) error {

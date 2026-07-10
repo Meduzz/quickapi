@@ -48,7 +48,7 @@ func DefaultConfig() *Config {
 
 func WithPathParamIdStrategy(param string) Configurer {
 	return func(c *Config) {
-		c.ID = ExtractID(param)
+		c.ID = ExtractPathParam(param)
 	}
 }
 
