@@ -49,3 +49,21 @@ func ExtractQueryInt(param string, defaultValue int) func(*gin.Context) int {
 		return iSkip
 	}
 }
+
+func createScopes(ctx *gin.Context, filters []*model.NamedFilter) []model.Hook {
+	if len(filters) == 0 {
+		return nil
+	}
+
+	scopes := []model.Hook{}
+
+	for _, filter := range filters {
+		data, ok := ctx.GetQueryMap(filter.Name)
+
+		if ok {
+			scopes = append(scopes, filter.Scope(data))
+		}
+	}
+
+	return scopes
+}
