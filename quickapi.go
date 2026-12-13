@@ -2,6 +2,7 @@ package quickapi
 
 import (
 	"errors"
+	"fmt"
 
 	"github.com/Meduzz/helper/fp/slice"
 	"github.com/Meduzz/quickapi/http"
@@ -17,6 +18,10 @@ func GinStarter(db *gorm.DB, config *http.Config, entities ...model.Entity) *cob
 	cmd.Use = "start"
 	cmd.Short = "start a quickapi over gin"
 	cmd.RunE = func(cmd *cobra.Command, args []string) error {
+		if db == nil {
+			return fmt.Errorf("missing db")
+		}
+
 		if config == nil {
 			config = http.DefaultConfig()
 		}

@@ -19,6 +19,14 @@ type (
 // For sets up routing for T in the provided router group
 // but leaves up to you to deal with the server and run migrations.
 func For(db *gorm.DB, e *gin.RouterGroup, config *Config, entities ...model.Entity) error {
+	if db == nil {
+		return fmt.Errorf("missing db")
+	}
+
+	if config == nil {
+		return fmt.Errorf("missing config")
+	}
+
 	discovery := &Discovery{}
 
 	listOfNames := slice.Map(entities, func(entity model.Entity) string {
