@@ -38,7 +38,7 @@ func GinStarter(db *gorm.DB, config *http.Config, entities ...model.Entity) *cob
 		}
 
 		// iterate entities and create their api
-		err = http.For(db, &engine.RouterGroup, config, entities...)
+		err = http.For(db, engine.Group("/api"), config, entities...)
 
 		if err != nil {
 			return err

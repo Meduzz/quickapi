@@ -73,3 +73,6 @@ The sort api is very similar to the Where api. Ie: `GET /entity/?sort[field]=asc
 > could also go into the config as a predicate?
 * batch apis. So a way to create/update/delete many. And a way to fetch many by their ids.
 > prolly also part of a larger infrastructure change.
+> possibly a batch api to fetch by primary key, but needs to be assest.
+* metadata, like entities operations and data look and feel.
+> expect a comeback, needs to tie into authz and rpc version.
