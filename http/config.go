@@ -57,7 +57,7 @@ func WithPathParamIdStrategy(param string) Configurer {
 	}
 }
 
-func WithQueryparamIdStrategy(param string) Configurer {
+func WithQueryParamIdStrategy(param string) Configurer {
 	return func(c *Config) {
 		c.ID = func(ctx *gin.Context) string {
 			return ctx.Query(param)

@@ -42,7 +42,6 @@ func ExtractQueryInt(param string, defaultValue int) func(*gin.Context) int {
 		iSkip, err := strconv.Atoi(sSkip)
 
 		if err != nil {
-			println("parsing query parameter 'skip' threw error", err.Error())
 			return defaultValue
 		}
 
