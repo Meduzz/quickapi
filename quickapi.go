@@ -11,22 +11,26 @@ import (
 	"gorm.io/gorm"
 )
 
-func GinStarter(db *gorm.DB, entities ...model.Entity) *cobra.Command {
+func GinStarter(db *gorm.DB, config *http.Config, entities ...model.Entity) *cobra.Command {
 	cmd := &cobra.Command{}
 
 	cmd.Use = "start"
 	cmd.Short = "start a quickapi over gin"
 	cmd.RunE = func(cmd *cobra.Command, args []string) error {
+		if config == nil {
+			config = http.DefaultConfig()
+		}
+
 		// start gin
-		engine := gin.Default()
+		engine := gin.New()
+		engine.Use(gin.Recovery())
+		engine.Use(config.RequestLogger())
 
 		err := Migrate(db, entities...)
 
 		if err != nil {
 			return err
 		}
-
-		config := http.DefaultConfig()
 
 		// iterate entities and create their api
 		err = http.For(db, &engine.RouterGroup, config, entities...)

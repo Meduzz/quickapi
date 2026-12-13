@@ -30,7 +30,7 @@ func (r *router) Create(ctx *gin.Context) {
 	entity, err := r.config.Body(r.entity.Create(), ctx)
 
 	if err != nil {
-		println("binding body threw error", err.Error())
+		r.config.Logger.Error("binding body", "entity", r.entity.Table(), "error", err)
 		ctx.AbortWithStatus(400)
 		return
 	}
@@ -39,7 +39,7 @@ func (r *router) Create(ctx *gin.Context) {
 	entity, err = r.storage.Create(req)
 
 	if err != nil {
-		println("creating row threw error", err.Error())
+		r.config.Logger.Error("creating row", "entity", r.entity.Table(), "error", err)
 		code := herror.CodeFromError(err)
 
 		ctx.AbortWithStatus(code)
@@ -57,7 +57,7 @@ func (r *router) Read(ctx *gin.Context) {
 	entity, err := r.storage.Read(req)
 
 	if err != nil {
-		println("reading row threw error", err.Error())
+		r.config.Logger.Error("reading row", "entity", r.entity.Table(), "id", id, "error", err)
 		code := herror.CodeFromError(err)
 
 		ctx.AbortWithStatus(code)
@@ -72,7 +72,7 @@ func (r *router) Update(ctx *gin.Context) {
 	entity, err := r.config.Body(r.entity.Create(), ctx)
 
 	if err != nil {
-		println("binding body threw error", err.Error())
+		r.config.Logger.Error("binding body", "entity", r.entity.Table(), "id", id, "error", err)
 		ctx.AbortWithStatus(400)
 		return
 	}
@@ -83,7 +83,7 @@ func (r *router) Update(ctx *gin.Context) {
 	entity, err = r.storage.Update(req)
 
 	if err != nil {
-		println("updating row threw error", err.Error())
+		r.config.Logger.Error("updating row", "entity", r.entity.Table(), "id", id, "error", err)
 		code := herror.CodeFromError(err)
 
 		ctx.AbortWithStatus(code)
@@ -101,7 +101,7 @@ func (r *router) Delete(ctx *gin.Context) {
 	err := r.storage.Delete(req)
 
 	if err != nil {
-		println("deleting row threw error", err.Error())
+		r.config.Logger.Error("deleting row", "entity", r.entity.Table(), "id", id, "error", err)
 		code := herror.CodeFromError(err)
 
 		ctx.AbortWithStatus(code)
@@ -124,7 +124,7 @@ func (r *router) Search(ctx *gin.Context) {
 	data, err := r.storage.Search(req)
 
 	if err != nil {
-		println("searching for data threw error", err.Error())
+		r.config.Logger.Error("searching for data", "entity", r.entity.Table(), "error", err)
 
 		if strings.Contains(err.Error(), "syntax error") || strings.Contains(err.Error(), "no such column") {
 			ctx.AbortWithStatus(400)
@@ -146,7 +146,7 @@ func (r *router) Patch(ctx *gin.Context) {
 	err := ctx.BindJSON(&data)
 
 	if err != nil {
-		println("binding request threw error", err.Error())
+		r.config.Logger.Error("binding request", "entity", r.entity.Table(), "id", id, "error", err)
 		ctx.AbortWithStatus(400)
 		return
 	}
@@ -158,7 +158,7 @@ func (r *router) Patch(ctx *gin.Context) {
 	entity, err := r.storage.Patch(req)
 
 	if err != nil {
-		println("patching data threw error", err.Error())
+		r.config.Logger.Error("patching data", "entity", r.entity.Table(), "id", id, "error", err)
 
 		if strings.Contains(err.Error(), "syntax error") {
 			ctx.AbortWithStatus(400)

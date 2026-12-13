@@ -29,6 +29,10 @@ func (s *normalStorage) Create(entity any) (any, error) {
 		Create(entity).Error
 
 	if err != nil {
+		if errors.Is(err, gorm.ErrDuplicatedKey) {
+			return nil, herror.ErrConflict
+		}
+
 		return nil, err
 	}
 
@@ -72,6 +76,8 @@ func (s *normalStorage) Update(id string, entity any, hooks []model.Hook) (any, 
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, herror.ErrNotFound
+		} else if errors.Is(err, gorm.ErrDuplicatedKey) {
+			return nil, herror.ErrConflict
 		}
 
 		return nil, err
@@ -99,14 +105,14 @@ func (s *normalStorage) Delete(id string, hooks []model.Hook) error {
 
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
-			return herror.ErrNotFound
+			return nil
 		}
 
 		return err
 	}
 
 	if result.RowsAffected == 0 {
-		return herror.ErrConflict
+		return nil
 	}
 
 	return nil
@@ -167,13 +173,15 @@ func (s *normalStorage) Patch(id string, data map[string]any, preload map[string
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, herror.ErrNotFound
+		} else if errors.Is(err, gorm.ErrDuplicatedKey) {
+			return nil, herror.ErrConflict
 		}
 
 		return nil, err
 	}
 
 	if result.RowsAffected == 0 {
-		return nil, herror.ErrConflict
+		return result, nil
 	}
 
 	return entity, nil

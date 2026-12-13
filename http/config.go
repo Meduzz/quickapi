@@ -1,6 +1,9 @@
 package http
 
 import (
+	"log/slog"
+	"time"
+
 	"github.com/gin-gonic/gin"
 )
 
@@ -20,6 +23,7 @@ type (
 		Skip    IntExtractor
 		Take    IntExtractor
 		Body    BodyExtractor
+		Logger  *slog.Logger
 	}
 )
 
@@ -35,6 +39,7 @@ const (
 func DefaultConfig() *Config {
 	cfg := &Config{}
 
+	WithLogger(slog.Default())(cfg)
 	WithPathParamIdStrategy(ID)(cfg)
 	WithPreloadQueryMapStrategy(PRELOAD)(cfg)
 	WithSortingQueryMapStrategy(SORT)(cfg)
@@ -93,5 +98,32 @@ func WithTakeQueryIntStrategy(param string, defaultValue int) Configurer {
 func WithJsonBodyExtractor() Configurer {
 	return func(c *Config) {
 		c.Body = ExtractBody
+	}
+}
+
+func WithLogger(logger *slog.Logger) Configurer {
+	return func(c *Config) {
+		if logger == nil {
+			logger = slog.Default()
+		}
+		c.Logger = logger
+	}
+}
+
+// RequestLogger returns gin middleware which logs every request as a
+// structured entry through the configured logger.
+func (c *Config) RequestLogger() gin.HandlerFunc {
+	return func(ctx *gin.Context) {
+		start := time.Now()
+
+		ctx.Next()
+
+		c.Logger.Info("request",
+			"method", ctx.Request.Method,
+			"path", ctx.Request.URL.Path,
+			"status", ctx.Writer.Status(),
+			"latency", time.Since(start),
+			"ip", ctx.ClientIP(),
+		)
 	}
 }

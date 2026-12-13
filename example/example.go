@@ -5,6 +5,7 @@ import (
 	"strconv"
 
 	"github.com/Meduzz/quickapi"
+	"github.com/Meduzz/quickapi/http"
 	"github.com/Meduzz/quickapi/model"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
@@ -108,7 +109,8 @@ func main() {
 		panic(err)
 	}
 
-	start := quickapi.GinStarter(db, Person{}, Pet{})
+	cfg := http.DefaultConfig()
+	start := quickapi.GinStarter(db, cfg, Person{}, Pet{})
 
 	// model.NewEntity[Person]("person", personPreload, model.NewFilter("asdf", preloadPets())),
 
