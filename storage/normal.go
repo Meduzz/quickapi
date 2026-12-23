@@ -3,7 +3,6 @@ package storage
 import (
 	"errors"
 	"fmt"
-	"reflect"
 	"strings"
 
 	"github.com/Meduzz/helper/fp/slice"
@@ -85,12 +84,7 @@ func (s *normalStorage) Update(id string, entity any, hooks []model.Hook) (any, 
 	}
 
 	if result.RowsAffected == 0 {
-		clean := s.entity.Create()
-		if reflect.DeepEqual(entity, clean) {
-			return nil, herror.ErrConflict
-		}
-
-		return entity, nil
+		return nil, herror.ErrNotFound
 	}
 
 	return entity, nil
@@ -187,12 +181,7 @@ func (s *normalStorage) Patch(id string, data map[string]any, preload map[string
 	}
 
 	if result.RowsAffected == 0 {
-		clean := s.entity.Create()
-		if reflect.DeepEqual(entity, clean) {
-			return nil, herror.ErrConflict
-		}
-
-		return entity, nil
+		return nil, herror.ErrNotFound
 	}
 
 	return entity, nil

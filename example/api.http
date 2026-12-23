@@ -1,5 +1,5 @@
 ### create
-POST /persons/
+POST /api/persons/
 Host: localhost:8080
 Content-Type: application/json
 
@@ -18,12 +18,12 @@ Content-Type: application/json
 }
 
 ### list persons
-GET /persons/?sort[age]=asc&preload[naming]=pussy&where[full_name]=Test Testsson
+GET /api/persons/?sort[age]=asc&preload[naming]=pussy&where[full_name]=Test Testsson
 Host: localhost:8080
 Accept: application/json
 
 ### update
-PUT /persons/1?version[cas]=2934376705174364337
+PUT /api/persons/1?version[cas]=2934376705174364337
 Host: localhost:8080
 Content-Type: application/json
 
@@ -40,16 +40,16 @@ Content-Type: application/json
 }
 
 ### delete
-DELETE /persons/1?version[cas]=0
+DELETE /api/persons/1?version[cas]=0
 Host: localhost:8080
 
 ### read
-GET /persons/1?preload[plain]=true
+GET /api/persons/1?preload[plain]=true
 Host: localhost:8080
 Accept: application/json
 
 ### patch
-PATCH /persons/1?version[cas]=2905387365997318812
+PATCH /api/persons/1?version[cas]=2905387365997318812
 Host: localhost:8080
 Content-Type: application/json
 Accept: application/json
@@ -59,19 +59,11 @@ Accept: application/json
 }
 
 ### Delete a pet
-DELETE /pets/2
+DELETE /api/pets/2
 Host: localhost:8080
 Content-Type: application/json
 Accept: application/json
 
 ### fetch pets
-GET /pets/
-Host: localhost:8080
-
-### Person meta
-GET /persons/_meta
-Host: localhost:8080
-
-### Service meta
-GET /_discover
+GET /api/pets/
 Host: localhost:8080
